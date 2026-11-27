@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root{
+  --bg:#faf6ee; --bg2:#f2ecdf; --card:#ffffff; --fg:#231f1a; --muted:#6f665a; --line:#e5dccb; --acc:#d98b0b; --acc2:#b86e00; --accfg:#1b1408;
+}
+.dark{
+  --bg:#121110; --bg2:#1a1816; --card:#1f1c19; --fg:#f3ede2; --muted:#a39a8b; --line:#2e2a25; --acc:#f2a93b; --acc2:#ffc46b; --accfg:#1b1408;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-sans),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[dir=rtl] body{font-family:'Cairo','Tajawal',system-ui,sans-serif}
+::selection{background:var(--acc);color:var(--accfg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:var(--acc);color:var(--accfg);box-shadow:0 4px 12px -6px var(--acc)}
+.btn-pri:hover{background:var(--acc2)}
+.btn-ghost{border:1px solid var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+.pcard{transition:border-color .2s,box-shadow .2s}
+.pcard:hover{border-color:var(--acc);box-shadow:0 10px 30px -18px var(--acc)}
+.chip{font-size:.72rem;padding:.2rem .6rem;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 35%,transparent),transparent)}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.marq{display:flex;gap:2.5rem;animation:marq 28s linear infinite;width:max-content}
+@keyframes marq{to{transform:translateX(-50%)}}
+[dir=rtl] .marq{animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){.marq{animation:none}html{scroll-behavior:auto}}
